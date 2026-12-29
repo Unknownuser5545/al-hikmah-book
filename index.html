@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Hikmah 3D book welcome</title>
+<meta name="claude:search" content="A scroll-driven 3D welcome page for an Islamic school. As you scroll, a hardcover Arabic book with gilded pages opens from the right on a night background, light pours out from between its pages and rises into the school's dome-and-book logo. Similar to Apple-style scroll storytelling product pages.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#F7F5F0;--ink:#103255;--soft:#5b6b7d;--card:#fff;--line:rgba(16,50,85,.1);--navy:#042848;--gold:#D9B565;--night:#051526;--g1:#fffaf0;--g2:#fbf3e0;--g3:#f2dfae;--capd:#042848;--capds:#6b5a33}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--ink:#EDEDF0;--soft:#9aa3ad;--card:#1C1C1E;--line:rgba(255,255,255,.1);--g1:#3a2e12;--g2:#1a140a;--g3:#0c0905;--capd:#f3e6c4;--capds:#b9a679}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--ink:#EDEDF0;--soft:#9aa3ad;--card:#1C1C1E;--line:rgba(255,255,255,.1);--g1:#3a2e12;--g2:#1a140a;--g3:#0c0905;--capd:#f3e6c4;--capds:#b9a679}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ---------- stage ---------- */
+.stage{height:560svh;position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1300px;perspective-origin:50% 40%}
+.night{position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 40%,#0d2c50 0%,var(--night) 52%,#01070f 100%);will-change:opacity}
+.sky{position:absolute;inset:-10% 0;background-image:radial-gradient(1px 1px at 12% 18%,#fff9 50%,#0000),radial-gradient(1px 1px at 78% 12%,#fff7 50%,#0000),radial-gradient(1.5px 1.5px at 66% 26%,#e8cd85aa 50%,#0000),radial-gradient(1px 1px at 30% 64%,#fff5 50%,#0000),radial-gradient(1px 1px at 88% 58%,#fff6 50%,#0000),radial-gradient(1.5px 1.5px at 20% 40%,#e8cd8599 50%,#0000),radial-gradient(1px 1px at 52% 80%,#fff4 50%,#0000),radial-gradient(1px 1px at 92% 82%,#fff5 50%,#0000),radial-gradient(1px 1px at 6% 86%,#fff4 50%,#0000),radial-gradient(1px 1px at 40% 8%,#fff6 50%,#0000),radial-gradient(1px 1px at 60% 50%,#fff3 50%,#0000);will-change:transform}
+.floor{position:absolute;left:50%;top:64%;width:150vw;height:60vh;margin-left:-75vw;background:radial-gradient(50% 40% at 50% 10%,#1d4a7a55,#0000 70%);will-change:opacity}
+.flood{position:absolute;left:50%;top:44%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;border-radius:50%;background:radial-gradient(closest-side,var(--g1) 0%,var(--g1) 18%,var(--g2) 36%,color-mix(in srgb,var(--g3) 80%,transparent) 52%,color-mix(in srgb,var(--g3) 35%,transparent) 66%,color-mix(in srgb,var(--g3) 10%,transparent) 78%,transparent 92%);opacity:0;transform:scale(.1);will-change:transform,opacity}
+
+/* light pouring out of the book */
+.beam{position:absolute;left:50%;top:calc(46% - 64vh);width:min(124vw,640px);height:64vh;margin-left:max(-62vw,-320px);transform-origin:50% 100%;transform:scaleY(0);opacity:0;pointer-events:none;will-change:transform,opacity}
+.beam i{position:absolute;inset:0}
+.beam .soft{background:radial-gradient(44% 100% at 50% 100%,#fffdf4 0%,#fff2cfdd 18%,#f6dc9a66 42%,#0000 72%)}
+.beam .rays{background:repeating-conic-gradient(from -60deg at 50% 100%,#fff8e3aa 0deg 1.2deg,#0000 1.2deg 4.5deg,#fff3d066 4.5deg 5.4deg,#0000 5.4deg 9deg);-webkit-mask:radial-gradient(60% 100% at 50% 100%,#000 0%,#0008 40%,#0000 75%);mask:radial-gradient(60% 100% at 50% 100%,#000 0%,#0008 40%,#0000 75%)}
+.beam .core{top:auto;bottom:-34px;left:50%;width:62%;height:68px;margin-left:-31%;border-radius:50%;background:radial-gradient(closest-side,#fff 0%,#fff6dccc 45%,#0000 100%)}
+.motes{position:absolute;left:50%;top:46%;width:0;height:0}
+.mote{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#ffe6a3aa 50%,#0000 72%);opacity:0;will-change:transform,opacity}
+
+.cap{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 7svh);margin:0;padding:0 22px;text-align:center;font:700 clamp(30px,8.6vw,54px)/1.06 Manrope,system-ui,sans-serif;letter-spacing:-.025em;color:#f4efe4;opacity:0;will-change:opacity,transform;pointer-events:none}
+.cap span{display:block;font:500 clamp(15px,4vw,19px)/1.4 Manrope,sans-serif;letter-spacing:0;color:#b9c3cf;margin-top:10px}
+.cap.dark{color:var(--capd)}.cap.dark span{color:var(--capds)}
+.intro{position:absolute;inset:auto 0 calc(env(safe-area-inset-bottom) + 30px);text-align:center;color:#e9e3d3;will-change:opacity,transform}
+.intro h1{font:700 clamp(30px,8vw,46px)/1.05 Cinzel,serif;margin:0 0 8px;color:#f3e6c4}
+.intro p{margin:0;font-size:15px;color:#b9c3cf}
+.cue{display:block;width:24px;height:38px;margin:16px auto 0;border:1.5px solid #d9b565aa;border-radius:14px;position:relative}
+.cue::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+/* ---------- the book (Arabic: spine on the right, opens from the right) ---------- */
+.scene{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d}
+.book{--w:min(44vw,250px);--h:calc(var(--w)*1.486);--t:20px;position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);transform-style:preserve-3d;will-change:transform,opacity}
+.book>*{position:absolute;inset:0;transform-style:preserve-3d}
+.shadow{inset:auto -12% -18% -12%;height:34%;background:radial-gradient(closest-side,#000b,#0000);transform:translateZ(calc(var(--t)*-1 - 2px)) translateY(40%)}
+.back{background:url(noise.png),linear-gradient(135deg,#8a6440,#6e4b2c 55%,#553820);border-radius:10px 3px 3px 10px;transform:translateZ(calc(var(--t)*-1))}
+.block{inset:5px 2px 5px 7px;background:url(page.svg) center/100% 100%;border-radius:4px 1px 1px 4px;transform:translateZ(calc(var(--t)*-.5 + 4px))}
+.block::after,.leaf div::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#00000030,#0000 12%),url(noise.png);mix-blend-mode:multiply;border-radius:inherit}
+.edge-l{right:auto;left:7px;width:calc(var(--t) - 3px);inset-block:5px;background:linear-gradient(180deg,#f6e3a8,#c9a456 30%,#a8823c 60%,#e0c178),repeating-linear-gradient(90deg,#0000 0 1px,#5e48201f 1px 2px);background-blend-mode:multiply;transform-origin:left center;transform:translateZ(calc(var(--t)*-1 + 1px)) rotateY(90deg)}
+.edge-b{top:auto;bottom:5px;height:calc(var(--t) - 3px);inset-inline:7px 2px;background:linear-gradient(90deg,#e0c178,#a8823c 40%,#f6e3a8 70%,#c9a456),repeating-linear-gradient(0deg,#0000 0 1px,#5e48201f 1px 2px);background-blend-mode:multiply;transform-origin:center bottom;transform:translateZ(calc(var(--t)*-1 + 1px)) rotateX(90deg)}
+.edge-t{bottom:auto;top:5px;height:calc(var(--t) - 3px);inset-inline:7px 2px;background:linear-gradient(90deg,#c9a456,#f6e3a8 30%,#a8823c 70%,#e0c178);transform-origin:center top;transform:translateZ(calc(var(--t)*-1 + 1px)) rotateX(-90deg)}
+.spine{left:auto;width:var(--t);background:repeating-linear-gradient(180deg,#0000 0 16%,#e0c17899 16% 16.8%,#0000 16.8% 18.6%,#e0c17899 18.6% 19.4%,#0000 19.4% 26%),url(noise.png),linear-gradient(90deg,#4e331d,#8f6844 50%,#4e331d);border-radius:3px;transform-origin:right center;transform:translateZ(calc(var(--t)*-1)) rotateY(-90deg)}
+.ribbon{left:28%;right:auto;top:auto;bottom:-36px;width:11px;height:50px;background:linear-gradient(90deg,#14672b,#1F913E 50%,#14672b);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform:translateZ(calc(var(--t)*-.5))}
+.leaf{transform-origin:right center;inset:5px 2px 5px 7px}
+.leaf div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px 1px 1px 4px;background:url(page.svg) center/100% 100%}
+.leaf div:last-child{transform:rotateY(180deg)}
+.lit{inset:0 0 0 auto;width:75%;background:radial-gradient(60% 55% at 100% 50%,#fffdf2,#fff3d088 40%,#0000 75%);transform:translateZ(8px);opacity:0;pointer-events:none;will-change:opacity}
+.cover{transform-origin:right center}
+.cover>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px 3px 3px 10px;overflow:hidden}
+.front{background:url(cover-bushra.jpg) center/100% 100%;box-shadow:inset -7px 0 10px -5px #000a,inset 2px 0 0 #ffffff1a,inset 0 0 0 1px #0003}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#0000 0 3%,#ffffff22 4%,#0000 6%),radial-gradient(90% 70% at 30% 20%,#ffffff1c,#0000 60%)}
+.sheen{position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#0000 40%,#ffffff26 48%,#fff6dc38 50%,#0000 58%);will-change:transform}
+.inner{transform:rotateY(180deg);background:url(noise.png),radial-gradient(#0000 60%,#0003),var(--pattern) center/38px 38px,linear-gradient(270deg,#d6c49c,#eadcbb 40%,#e3d3ad);box-shadow:inset -8px 0 14px -6px #0005}
+
+/* logo made of light */
+.logo{--L:min(76vw,360px);position:absolute;left:50%;top:44%;width:var(--L);height:var(--L);margin:calc(var(--L)*-.5) 0 0 calc(var(--L)*-.5);pointer-events:none}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.logo .glow{will-change:transform,opacity,clip-path}
+.logo .real{will-change:opacity,transform}
+.logo .dk{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lt{display:none}:root:not([data-theme=light]) .logo .dk{display:block}}
+:root[data-theme=dark] .logo .lt{display:none}:root[data-theme=dark] .logo .dk{display:block}
+
+.end{position:absolute;inset:auto 0 calc(env(safe-area-inset-bottom) + 40px);display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 16px;opacity:0;pointer-events:none;will-change:opacity,transform}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.main{background:var(--navy);color:#fff;box-shadow:0 8px 24px -8px #04284899}
+.btn.ghost{background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+
+/* ---------- after the stage ---------- */
+main{max-width:1000px;margin:0 auto;padding:24px 18px 60px}
+h2.t{font:700 clamp(28px,6vw,40px)/1.1 Cinzel,serif;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 22px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 48px}
+.stats div{padding-top:8px;border-top:1px solid var(--line)}
+.stats b{display:block;font:700 clamp(72px,22vw,120px)/1 Manrope,sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,#E3C277,#A8823C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.card{display:block;text-decoration:none;background:var(--card);border-radius:22px;padding:22px 20px;box-shadow:0 14px 34px -18px #10325533;border:1px solid var(--line);opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.card.in{opacity:1;transform:none}
+.card i{display:block;width:26px;height:26px;margin-bottom:14px;background:var(--star) center/contain no-repeat}
+.card h3{margin:0 0 4px;font:700 20px/1.2 Manrope,sans-serif}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.cta{margin:34px 0 0;display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:40px;font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.stage{height:100svh}.cue::after{animation:none}.card{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<section class="stage" id="stage" aria-label="Opening animation">
+  <div class="pin">
+    <div class="night" id="night"><div class="sky" id="sky"></div><div class="floor" id="floor"></div></div>
+    <div class="flood" id="flood"></div>
+
+    <div class="scene">
+      <div class="book" id="book">
+        <div class="shadow" id="shadow"></div>
+        <div class="back"></div>
+        <div class="ribbon"></div>
+        <div class="edge-l"></div>
+        <div class="edge-b"></div>
+        <div class="edge-t"></div>
+        <div class="block"></div>
+        <div class="leaf"><div></div><div></div></div>
+        <div class="leaf"><div></div><div></div></div>
+        <div class="leaf"><div></div><div></div></div>
+        <div class="leaf"><div></div><div></div></div>
+        <div class="leaf"><div></div><div></div></div>
+        <div class="leaf"><div></div><div></div></div>
+        <div class="lit" id="lit"></div>
+        <div class="cover" id="cover">
+          <div class="front"><i class="sheen" id="sheen"></i></div>
+          <div class="inner"></div>
+        </div>
+        <div class="spine"></div>
+      </div>
+    </div>
+
+    <div class="beam" id="beam"><i class="soft"></i><i class="rays"></i><i class="core"></i></div>
+    <div class="motes" id="motes"></div>
+
+    <div class="logo" id="logo">
+      <img class="glow" id="lglow" src="logo-glow.webp" alt="">
+      <img class="real lt" src="logo-light.webp" alt="Al-Hikmah Institute">
+      <img class="real dk" src="logo-dark.webp" alt="Al-Hikmah Institute">
+    </div>
+
+    <h2 class="cap" data-in=".13" data-out=".29">Open the book.<span>Every journey in knowledge starts here.</span></h2>
+    <h2 class="cap" data-in=".3" data-out=".44">Seven years.<span>The Alimiyyah course, one page at a time.</span></h2>
+    <h2 class="cap dark" data-in=".6" data-out=".76">And the light becomes Al-Hikmah.</h2>
+
+    <div class="intro" id="intro">
+      <h1>Al-Hikmah</h1>
+      <p>Scroll to open the book</p>
+      <span class="cue" aria-hidden="true"></span>
+    </div>
+
+    <div class="end" id="end">
+      <a class="btn main" href="https://www.alhikmahinstitute.org/">Enroll Now</a>
+      <a class="btn ghost" href="#programs">Our programs</a>
+    </div>
+  </div>
+</section>
+
+<main id="programs">
+  <div class="stats"><div><b>7</b><span>years in the Alimiyyah course</span></div><div><b>4</b><span>programs to choose from</span></div></div>
+  <h2 class="t">Our programs</h2>
+  <p class="lead">Four ways to study with Al-Hikmah Institute. Tap one to read more on the institute's website.</p>
+  <div class="grid" id="grid"></div>
+  <div class="cta">
+    <a class="btn main" href="https://www.alhikmahinstitute.org/">Enroll Now</a>
+    <a class="btn ghost" href="https://www.alhikmahinstitute.org/">Donate</a>
+  </div>
+  <p class="note">Trial page for the 3D scroll idea.</p>
+</main>
+
+<script>
+{
+  const starURI = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#C9A456" d="M50 0 61.5 22.3 85.4 14.6 77.7 38.5 100 50 77.7 61.5 85.4 85.4 61.5 77.7 50 100 38.5 77.7 14.6 85.4 22.3 61.5 0 50 22.3 38.5 14.6 14.6 38.5 22.3Z"/></svg>') + '")';
+  const patURI = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><g fill="none" stroke="#9C7733" stroke-opacity=".35" stroke-width="1"><path d="M28 10 33 23 46 28 33 33 28 46 23 33 10 28 23 23Z"/><rect x="17" y="17" width="22" height="22" transform="rotate(45 28 28)"/><rect x="17" y="17" width="22" height="22"/><path d="M0 0 10 10M56 0 46 10M0 56 10 46M56 56 46 46"/></g></svg>') + '")';
+  const rs = document.documentElement.style;
+  rs.setProperty('--star', starURI);
+  rs.setProperty('--pattern', patURI);
+
+  // wording from alhikmahinstitute.org
+  const programs = [
+    ['Alimiyyah', 'The full-time ʿĀlimiyyah program.', 'https://www.alhikmahinstitute.org/about-the-program/'],
+    ['Furqan', "A structured after-school Qur'an & Islamic Studies program for Muslim high school boys and girls (ages 14–17).", 'https://www.alhikmahinstitute.org/the-furqan-program/'],
+    ['Hikmah Intensive', 'A one-year, full-time immersive program at Al-Hikmah Institute.', 'https://www.alhikmahinstitute.org/the-hikmah-intensive/'],
+    ['Adult Saturday Classes', 'This course is designed to strengthen faith, address modern ideological challenges, and cultivate inner spiritual growth.', 'https://www.alhikmahinstitute.org/saturday-class/']
+  ];
+  const grid = document.getElementById('grid');
+  grid.innerHTML = programs.map(([t, d, u]) => `<a class="card" href="${u}"><i></i><h3>${t}</h3><p>${d}</p></a>`).join('');
+  const cardIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); cardIO.unobserve(e.target); } }), { threshold: .2 });
+  grid.querySelectorAll('.card').forEach((c, i) => { c.style.transitionDelay = (i * 80) + 'ms'; cardIO.observe(c); });
+
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), book = $('book'), cover = $('cover'), night = $('night'), sky = $('sky'), floor = $('floor'),
+        flood = $('flood'), beam = $('beam'), lit = $('lit'), sheen = $('sheen'), shadow = $('shadow'),
+        intro = $('intro'), lglow = $('lglow'), end = $('end'), motesBox = $('motes');
+  const reals = [...document.querySelectorAll('.logo .real')];
+  const leaves = [...book.querySelectorAll('.leaf')];
+  const caps = [...document.querySelectorAll('.cap')].map(el => ({ el, a: +el.dataset.in, b: +el.dataset.out }));
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
+  const easeOut = t => 1 - (1 - t) ** 3;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const motes = Array.from({ length: 22 }, () => {
+    const el = document.createElement('i');
+    el.className = 'mote';
+    motesBox.appendChild(el);
+    return { el, x: (rnd() - .5) * 1.1, drift: (rnd() - .5) * .9, d: rnd() * .5, sp: .6 + rnd() * .8, s: .5 + rnd() * 1.1 };
+  });
+
+  let W = 0, H = 0, BW = 0;
+  const measure = () => { W = innerWidth; H = innerHeight; BW = Math.min(W * .44, 250); };
+  measure();
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const forced = new URLSearchParams(location.search).get('p');
+
+  function render(p) {
+    const lift = ease(seg(p, 0, .15));
+    const open = ease(seg(p, .12, .34));
+    const pour = ease(seg(p, .4, .56));      // light starts pouring out
+    const rise = seg(p, .44, .8);            // motes rise
+    const light = ease(seg(p, .54, .72));    // screen fills with light
+    const shape = ease(seg(p, .56, .74));    // light takes the logo's shape
+    const away = ease(seg(p, .68, .84));     // book sinks away
+    const solid = ease(seg(p, .76, .9));     // light settles into the real logo
+    const done = ease(seg(p, .88, .97));
+
+    intro.style.opacity = 1 - seg(p, 0, .07);
+    intro.style.transform = `translateY(${-seg(p, 0, .07) * 20}px)`;
+    sky.style.transform = `translateY(${-p * 6}%)`;
+    floor.style.opacity = 1 - pour;
+
+    const rx = lerp(58, 24, lift) + away * 28;
+    const rz = lerp(22, 0, lift);
+    const sc = lerp(.86, 1, lift) * lerp(1, .74, away);
+    const tx = -open * BW / 2;
+    const ty = lerp(H * .05, 0, lift) + away * H * .26;
+    book.style.transform = `translate3d(${tx}px,${ty}px,0) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${sc})`;
+    book.style.opacity = 1 - away;
+    cover.style.transform = `translateZ(1px) rotateY(${open * 177}deg)`;
+    sheen.style.transform = `translateX(${lerp(55, -55, seg(p, 0, .16))}%)`;
+    cover.style.visibility = seg(p, .26, .4) > .97 ? 'hidden' : 'visible';
+    leaves.forEach((lf, i) => {
+      const f = ease(seg(p, .26 + i * .028, .4 + i * .028));
+      lf.style.transform = `translateZ(${-.5 - i * .5}px) rotateY(${f * (174 - i * 2)}deg)`;
+    });
+    lit.style.opacity = pour;
+    shadow.style.opacity = 1 - ease(seg(p, .42, .56));
+
+    beam.style.opacity = pour * (1 - ease(seg(p, .76, .9)));
+    beam.style.transform = `translateY(${away * H * .2}px) scaleY(${lerp(.05, 1, easeOut(seg(p, .4, .6)))}) scaleX(${lerp(.4, 1, pour)})`;
+
+    night.style.opacity = 1 - light;
+    flood.style.opacity = clamp(seg(p, .48, .58)) * (1 - done * .6);
+    flood.style.transform = `scale(${lerp(.08, 1.5, easeOut(seg(p, .5, .72)))})`;
+
+    for (const m of motes) {
+      const k = clamp((rise - m.d) / (.5 * m.sp));
+      m.el.style.opacity = Math.sin(Math.PI * k) * (1 - solid);
+      m.el.style.transform = `translate3d(${(m.x + m.drift * k) * BW}px,${-k * H * .5}px,0) scale(${m.s})`;
+    }
+
+    // the light rises out of the book and takes the logo's shape
+    lglow.style.opacity = clamp(shape * 1.6) * (1 - solid * .9);
+    lglow.style.clipPath = `circle(${shape * 78}% at 50% 62%)`;
+    lglow.style.transform = `translateY(${lerp(H * .08, 0, shape)}px) scale(${lerp(.86, 1, shape) * lerp(1, 1.04, solid)})`;
+    for (const r of reals) {
+      r.style.opacity = solid;
+      r.style.transform = `scale(${lerp(.97, 1, solid)})`;
+    }
+
+    for (const c of caps) {
+      const i = ease(seg(p, c.a, c.a + .04)), o = ease(seg(p, c.b - .04, c.b));
+      c.el.style.opacity = i * (1 - o);
+      c.el.style.transform = `translateY(${(1 - i) * 24 - o * 24}px) scale(${lerp(.96, 1, i)})`;
+    }
+    end.style.opacity = done;
+    end.style.transform = `translateY(${(1 - done) * 16}px)`;
+    end.style.pointerEvents = done > .5 ? 'auto' : 'none';
+  }
+
+  let queued = false;
+  const progress = () => {
+    const r = stage.getBoundingClientRect();
+    const span = stage.offsetHeight - H;
+    return span > 0 ? clamp(-r.top / span) : 1;
+  };
+  const tick = () => { queued = false; render(forced != null ? +forced : progress()); };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
+
+  if (reduce) render(1);
+  else {
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', () => { measure(); ask(); });
+    tick();
+  }
+}
+</script>
+</body>
+</html>
